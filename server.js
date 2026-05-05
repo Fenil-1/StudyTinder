@@ -14,8 +14,10 @@ app.prepare().then(() => {
   });
 
   const io = new Server(httpServer, {
-    cors: { origin: process.env.NEXTAUTH_URL || "http://localhost:3000", methods: ["GET", "POST"] },
-  });
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  }  });
 
   // Store io on global so API routes can emit events
   global.io = io;
@@ -53,7 +55,7 @@ app.prepare().then(() => {
   });
 
   const PORT = process.env.PORT || 3000;
-  httpServer.listen(PORT, () => {
+  httpServer.listen(PORT,"0.0.0.0", () => {
     console.log(`> StudySync ready on http://localhost:${PORT}`);
-  });
+  },);
 });
